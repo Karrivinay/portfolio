@@ -1,0 +1,935 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Personal Developer Portfolio</title>
+
+    <style>
+
+        /* ===== GLOBAL STYLES ===== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #F5F1E9;
+            color: #30372D;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+
+        /* ===== NAVIGATION ===== */
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #D8D3C8;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #78846D;
+            font-weight: 600;
+        }
+
+        .navbar span {
+            transition: color 0.3s ease;
+        }
+
+        .navbar span:hover {
+            color: #30372D;
+        }
+
+
+        /* ===== HERO SECTION ===== */
+
+        .hero {
+            padding: 75px 0 65px;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .eyebrow {
+            color: #78846D;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(42px, 8vw, 65px);
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+        .role {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            font-style: italic;
+            color: #78846D;
+            margin-bottom: 22px;
+        }
+
+        .description {
+            max-width: 520px;
+            line-height: 1.9;
+            color: #66685E;
+            font-size: 15px;
+        }
+
+
+        /* ===== ABOUT SECTION ===== */
+
+        .about {
+            background: #E8E9DE;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 55px;
+            animation: fadeUp 0.9s ease both;
+
+            transition: box-shadow 0.3s ease;
+        }
+
+        .about:hover {
+            box-shadow: 0 8px 22px rgba(60,65,50,0.08);
+        }
+
+        .section-label {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #78846D;
+            margin-bottom: 15px;
+        }
+
+        .about p {
+            color: #555B4F;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+
+        /* ===== SECTION HEADINGS ===== */
+
+        h2 {
+            font-family: Georgia, serif;
+            font-size: 27px;
+            font-weight: 400;
+            margin-bottom: 22px;
+            display: inline-block;
+            position: relative;
+        }
+
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 35px;
+            height: 2px;
+            background: #78846D;
+            transition: width 0.3s ease;
+        }
+
+        h2:hover::after {
+            width: 100%;
+        }
+
+
+        /* ===== SKILLS SECTION ===== */
+
+        .skills-section,
+        .interests-section {
+            margin-bottom: 55px;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .skill-card {
+            background: #FFFFFF;
+            border: 1px solid #E5E1D7;
+            padding: 25px;
+            border-radius: 10px;
+            cursor: default;
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(60,65,50,0.12);
+            border-color: #A5AD96;
+        }
+
+        .skill-card svg {
+            width: 25px;
+            height: 25px;
+            stroke: #78846D;
+            fill: none;
+            stroke-width: 1.6;
+            margin-bottom: 18px;
+
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover svg {
+            transform: scale(1.12);
+        }
+
+        .skill-card h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .skill-card p {
+            font-size: 12px;
+            color: #818276;
+        }
+
+
+        /* ===== INTERESTS SECTION ===== */
+
+        .interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .interest {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: #E8E9DE;
+            padding: 12px 17px;
+            border-radius: 30px;
+            color: #505A49;
+            font-size: 13px;
+            cursor: default;
+
+            transition:
+                background 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease;
+        }
+
+        .interest svg {
+            width: 17px;
+            height: 17px;
+            stroke: #78846D;
+            fill: none;
+            stroke-width: 1.7;
+
+            transition: stroke 0.3s ease;
+        }
+
+        .interest:hover {
+            background: #78846D;
+            color: #FFFFFF;
+            transform: translateY(-3px);
+        }
+
+        .interest:hover svg {
+            stroke: #FFFFFF;
+        }
+
+
+        /* ===== FOOTER ===== */
+
+        footer {
+            border-top: 1px solid #D8D3C8;
+            padding-top: 25px;
+            text-align: center;
+            color: #818276;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+             margin-top:20px;
+        }
+footer a{
+text-decoration: none;
+            color:#818276 ;
+font-size: 13px;
+}
+
+        /* ===== ANIMATIONS ===== */
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* ===== TABLET & MOBILE RESPONSIVE ===== */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 25px 16px;
+            }
+
+            .hero {
+                padding: 55px 0 45px;
+            }
+
+            .about {
+                padding: 22px;
+                margin-bottom: 40px;
+            }
+
+            .skills {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .skill-card {
+                padding: 18px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .role {
+                font-size: 21px;
+            }
+
+        }
+
+        @media (max-width: 350px) {
+
+            .skills {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        /* ===== ACCESSIBILITY ===== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+
+        }
+
+/* ===== PROJECTS ===== */
+
+
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+.project a{
+
+            text-decoration: none;
+            color:inherit;
+
+    
+}
+
+
+.project {
+background: #FFFFFF;
+            border: 1px solid #E5E1D7;
+            padding: 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+
+    
+}
+
+.project:hover {
+   transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(60,65,50,0.12);
+            border-color: #A5AD96;
+
+}
+
+.project-icon svg {
+   width: 25px;
+            height: 25px;
+            stroke: #78846D;
+            fill: none;
+            stroke-width: 1.6;
+            margin-bottom: 18px;
+
+            transition: transform 0.3s ease;
+}
+
+.project h3 {
+   
+            margin-bottom: 6px;
+font-size: 16px;
+            color: black;
+}
+
+.project p {
+   font-size: 12px;
+            color: #818276;
+}
+
+.project span {
+    font-size: 11px;
+   
+            color: #818276;
+    font-weight: 600;
+}
+
+
+/* ===== CERTIFICATIONS ===== */
+
+
+.certificate {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    padding: 18px;
+    background: #F8FAFC;
+    border: 1px solid #E5E1D7;
+    border-radius: 10px;
+
+    transition: border-color 0.3s ease,
+                background 0.3s ease;
+}
+
+.certificate a{
+
+            text-decoration: none;
+            color:#818276 ;
+
+    
+}
+.certificate:hover {
+ transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(60,65,50,0.12);
+            border-color: #A5AD96;
+}
+
+.certificate svg {
+    width: 32px;
+    height: 32px;
+    stroke: #818276;
+    fill: none;
+    stroke-width: 1.7;
+    flex-shrink: 0;
+}
+
+.certificate h3 {
+    font-size: 14px;
+    color: #172D4A;
+    margin-bottom: 5px;
+}
+
+.certificate p,
+.certificate small {
+    font-size: 12px;
+    color:#818276 ;
+    line-height: 1.6;
+}
+
+
+/* ===== CODING PROFILES ===== */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.profile-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 9px;
+    padding: 20px 10px;
+
+    text-decoration: none;
+    color: #334155;
+
+    background: #F1F5F9;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+
+    transition: transform 0.3s ease,
+                background 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.profile-link:hover {
+    transform: translateY(-5px);
+box-shadow: 0 12px 25px rgba(60,65,50,0.12);
+            border-color: #A5AD96;
+    
+}
+
+.profile-link svg {
+    width: 27px;
+    height: 27px;
+    stroke: #818276 ;
+    fill: none;
+    stroke-width: 1.7;
+}
+
+.profile-link span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.profile-link small {
+    font-size: 10px;
+    color: #64748B;
+}
+
+
+/* ===== RESPONSIVE ADDITIONS ===== */
+
+@media (max-width: 500px) {
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+    </style>
+</head>
+
+
+<body>
+
+    <div class="container">
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="navbar">
+
+            <span>PERSONAL PORTFOLIO</span>
+
+            <span>2026</span>
+
+        </nav>
+
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <div class="eyebrow">
+                HELLO, I'M
+            </div>
+
+            <h1>Karri vinay</h1>
+
+            <div class="role">
+                Beginner Frontend Developer
+            </div>
+
+            <p class="description">
+                Curious mind. Creative thinker.
+                Passionate about building beautiful
+                things for the web.
+            </p>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+
+        <section class="about">
+
+            <div class="section-label">
+                A LITTLE ABOUT ME
+            </div>
+
+            <p>
+                I'm exploring the world of web development,
+                learning new technologies and turning
+                creative ideas into meaningful digital
+                experiences. I enjoy solving problems
+                and continuously improving my skills.
+            </p>
+
+        </section>
+
+
+        <!-- SKILLS SECTION -->
+
+        <section class="skills-section">
+
+            <h2>Things I'm learning</h2>
+
+            <div class="skills">
+
+
+                <!-- HTML -->
+
+                <div class="skill-card">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 4h16l-1.5 16L12 22l-6.5-2z"/>
+                        <path d="M8 8h8l-.5 4H9l.5 4"/>
+                    </svg>
+
+                    <h3>HTML5</h3>
+
+                    <p>Web structure</p>
+
+                </div>
+
+
+                <!-- CSS -->
+
+                <div class="skill-card">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 4h16l-1.5 16L12 22l-6.5-2z"/>
+                        <path d="M8 8h8M8 12h7l-.5 4"/>
+                    </svg>
+
+                    <h3>CSS3</h3>
+
+                    <p>Visual design</p>
+
+                </div>
+
+
+                <!-- JAVASCRIPT -->
+
+                <div class="skill-card">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 4h16v16H4z"/>
+                        <path d="M9 8v8c0 2-3 2-3 0"/>
+                        <path d="M15 8c-3-1-4 3-1 4l2 1c2 1 0 4-3 3"/>
+                    </svg>
+
+                    <h3>JavaScript</h3>
+
+                    <p>Web interaction</p>
+
+                </div>
+
+
+                <!-- GIT -->
+
+                <div class="skill-card">
+
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M8 8l8 8M16 8l-8 8"/>
+                    </svg>
+
+                    <h3>Git</h3>
+
+                    <p>Version control</p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- INTERESTS SECTION -->
+
+        <section class="interests-section">
+
+            <h2>Beyond the screen</h2>
+
+            <div class="interests">
+
+
+                <!-- READING -->
+
+                <div class="interest">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                    </svg>
+
+                    Reading
+
+                </div>
+
+
+                <!-- TECHNOLOGY -->
+
+                <div class="interest">
+
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="13" rx="2"/>
+                        <path d="M8 21h8M12 17v4"/>
+                    </svg>
+
+                    Technology
+
+                </div>
+
+
+                <!-- CREATIVITY -->
+
+                <div class="interest">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/>
+                    </svg>
+
+                    Creativity
+
+                </div>
+
+
+                <!-- MUSIC -->
+
+                <div class="interest">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M9 18V5l12-2v13"/>
+                        <circle cx="6" cy="18" r="3"/>
+                        <circle cx="18" cy="16" r="3"/>
+                    </svg>
+
+                    Music
+
+                </div>
+
+
+            </div>
+
+        </section>
+<!-- PROJECTS SECTION -->
+
+<section class="section-card">
+
+    <h2 class="section-title">My Projects</h2>
+
+    <div class="project-grid">
+
+        <div class="project">
+            <div class="project-icon">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                    <path d="M3 9h18M8 6.5h.01M11 6.5h.01"/>
+                </svg>
+            </div>
+
+            <h3>Personal Developer Card</h3>
+
+            <p>
+                A responsive personal profile webpage
+                built using HTML and CSS.
+            </p>
+
+            <span>HTML · CSS</span>
+        </div>
+
+        <div class="project">
+         <a href="https://karrivinay.github.io/foodie/">
+            <div class="project-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 5h16v14H4z"/>
+                    <path d="M8 9h8M8 13h5"/>
+                </svg>
+            </div>
+
+            <h3>Foodie.</h3>
+
+            <p>
+                It is a clone for Zomato.
+                It contains frontend page.
+            </p>
+
+            <span>Technology used HTML,CSS,JS</span>
+</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CERTIFICATIONS SECTION -->
+
+<section class="section-card">
+
+    <h2 class="section-title">Certifications</h2>
+
+    <div class="certificate">
+
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="6"/>
+            <path d="M8 13l-2 9 6-3 6 3-2-9"/>
+        </svg>
+
+        <div>
+           <a href="https://www.credly.com/badges/f945ad43-a393-4920-9494-3c2517bc6fd1/public_url">
+            <h3>C essentials | Issued by Cisco</h3>
+</a>
+
+           <a href="https://www.credly.com/badges/1e67c9ff-a08a-414f-b2c1-0fb146f94ec6/public_url">
+            <h3>JavaScript Essentials | Issued by Cisco</h3></a>
+
+         <a href="https://smartinterviews.in/certificate/fe1e25fe">
+            <h3>DSA | Issued by SmartInterviews</h3></a>
+
+           
+
+
+           
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CODING PROFILES SECTION -->
+
+<section class="section-card">
+
+    <h2 class="section-title">Coding Profiles</h2>
+
+    <div class="profile-grid">
+
+        <a href="https://github.com/Karrivinay"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="profile-link">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+            </svg>
+
+            <span>GitHub</span>
+            <small>View repositories</small>
+
+        </a>
+
+
+        <a href="https://leetcode.com/u/Vinaykarri08/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="profile-link">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M16 18l-6-6 6-6"/>
+                <path d="M10 12h11"/>
+                <path d="M8 4L3 12l5 8"/>
+            </svg>
+
+            <span>LeetCode</span>
+            <small>Coding practice</small>
+
+        </a>
+
+
+        <a href="https://www.hackerrank.com/profile/mrkv9640"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="profile-link">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2l9 5v10l-9 5-9-5V7z"/>
+                <path d="M9 8v8m6-8v8m-6-4h6"/>
+            </svg>
+
+            <span>HackerRank</span>
+            <small>Programming skills</small>
+
+        </a>
+ <a href="https://www.codechef.com/users/karri_vinay"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="profile-link">
+<svg viewBox="0 0 24 24">
+    <path d="M6 10a4 4 0 1 1 7-3 4 4 0 1 1 5 3"/>
+    <path d="M5 10h14l-1 10H6L5 10z"/>
+    <path d="M8 14v3m4-3v3m4-3v3"/>
+</svg>
+            <span>code chef</span>
+            <small>Programming skills</small>
+
+        </a>
+
+
+    </div>
+
+</section>
+
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+
+
+
+            MADE WITH CURIOSITY & CODE · 2026
+            <p>contact </p>
+            <p>mrkv9640@gmail.com</p>
+            <a href="https://www.linkedin.com/in/vinay-karri-198697321">LinkedIn</a>
+
+        </footer>
+
+
+    </div>
+
+</body>
+
+</html>
