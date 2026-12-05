@@ -47,7 +47,7 @@ Expected Graduation: 2028
 ## 🔗 Connect With Me
 
 - **GitHub:** https://github.com/Karrivinay
-- **LinkedIn:** Add your LinkedIn profile URL
+- **LinkedIn:** https://www.linkedin.com/in/vinay-karri-198697321
 - **LeetCode:** https://leetcode.com/u/Vinaykarri08/
 - **HackerRank:** https://www.hackerrank.com/profile/mrkv9640
 
